@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boaters Life - Boating Lifestyle Magazine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET AND BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            color: #333;
+            background: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* TOP HEADER */
+        .header-top {
+            background: #000;
+            color: #fff;
+            padding: 8px 0;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left a {
+            color: #fff;
+            margin-right: 20px;
+            text-decoration: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-right a {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* MAIN HEADER WITH LOGO */
+        .main-header {
+            padding: 20px 0;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* LOGO SECTION - PROFESSIONAL STYLING */
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 800;
+            color: #1a365d;
+            letter-spacing: -1px;
+            position: relative;
+            padding-right: 10px;
+        }
+
+        .logo:after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            background: linear-gradient(to bottom, #4299e1, #2b6cb0);
+        }
+
+        .logo-text {
+            padding-left: 15px;
+        }
+
+        .logo-title {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        /* NAVIGATION */
+        .main-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .main-nav a:hover,
+        .main-nav .active {
+            color: #2b6cb0;
+        }
+
+        .main-nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2b6cb0;
+            transition: width 0.3s;
+        }
+
+        .main-nav a:hover:after,
+        .main-nav .active:after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .hero-image-container:hover .hero-image {
+            transform: scale(1.05);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
+            color: #fff;
+            padding: 60px 50px 40px;
+        }
+
+        .hero-category {
+            background: #4299e1;
+            color: #fff;
+            padding: 8px 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-text {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-bottom: 25px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #fff;
+            color: #2b6cb0;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 30px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #2b6cb0;
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(43, 108, 176, 0.4);
+        }
+
+        /* CONTENT GRID */
+        .content-section {
+            margin: 50px 0;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #4299e1;
+            display: inline-block;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .article-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .article-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .article-card:hover .article-image img {
+            transform: scale(1.1);
+        }
+
+        .article-content {
+            padding: 20px;
+        }
+
+        .article-category {
+            color: #4299e1;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .article-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .article-excerpt {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #999;
+            font-size: 12px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            margin-top: 50px;
+            padding: 30px;
+            background: #f8fafc;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a365d;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4299e1;
+        }
+
+        .popular-articles {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .popular-item {
+            display: flex;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .popular-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .popular-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .popular-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .popular-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+
+        /* FOOTER */
+        .main-footer {
+            background: #1a365d;
+            color: #fff;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer-tagline {
+            color: #cbd5e0;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column h4 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4299e1;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #4299e1;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #2d3748;
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        /* CART STYLING */
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e53e3e;
+            color: #fff;
+            font-size: 11px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .articles-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                display: none;
+            }
+            
+            .main-header .container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .hero-overlay {
+                padding: 40px 30px 30px;
+            }
+            
+            .articles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-title {
+                font-size: 24px;
+            }
+            
+            .hero-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- TOP HEADER -->
+    <div class="header-top">
+        <div class="container">
+            <div class="header-left">
+                <a href="#"><i class="fas fa-envelope"></i> NEWSLETTER</a>
+                <a href="#"><i class="fas fa-rss"></i> SUBSCRIBE</a>
+            </div>
+            <div class="header-right">
+                <a href="#"><i class="fas fa-search"></i> SEARCH</a>
+                <a href="#"><i class="fas fa-user"></i> ACCOUNT</a>
+                <a href="#" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">2</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER WITH LOGO -->
+    <header class="main-header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">BoatersLife</div>
+                <div class="logo-text">
+                    <div class="logo-title">Boating Lifestyle Magazine</div>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <a href="#" class="active">Home</a>
+                <a href="#">Latest</a>
+                <a href="#">Boats</a>
+                <a href="#">Gear</a>
+                <a href="#">Electronics</a>
+                <a href="#">Fishing</a>
+                <a href="#">How To</a>
+                <a href="#">Videos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-image-container">
+                <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Featured Boating" class="hero-image">
+                <div class="hero-overlay">
+                    <span class="hero-category">Featured</span>
+                    <h1 class="hero-title">FALL GEAR IS HERE: PREMIUM BOATING EQUIPMENT FOR 2024</h1>
+                    <p class="hero-text">Discover the latest marine technology, fishing gear, and essential equipment that will transform your boating experience this season.</p>
+                    <a href="#" class="hero-button">Read Full Article →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="content-section">
+            <h2 class="section-title">Latest Articles</h2>
+            
+            <div class="articles-grid">
+                <!-- Article 1 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fishing Gear">
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">Gear</span>
+                        <h3 class="article-title">Top 10 Essential Fishing Rods for Every Angler</h3>
+                        <p class="article-excerpt">Find the perfect fishing rod for your needs with our comprehensive guide covering all types of fishing.</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> 5 min read</span>
+                            <span><i class="far fa-calendar"></i> Oct 15</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1536152471326-642d01369e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pontoon Boat">
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">Boats</span>
+                        <h3 class="article-title">2024 Pontoon Boat Buyers Guide</h3>
+                        <p class="article-excerpt">Luxury meets performance in the latest pontoon boat models. Find your perfect family boat.</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> 7 min read</span>
+                            <span><i class="far fa-calendar"></i> Oct 12</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1575371403741-d5b3b4e5ba6a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Marine Electronics">
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">Electronics</span>
+                        <h3 class="article-title">Next-Gen Marine Electronics Guide</h3>
+                        <p class="article-excerpt">Stay ahead with the latest GPS, sonar, and navigation systems for safer boating.</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> 6 min read</span>
+                            <span><i class="far fa-calendar"></i> Oct 10</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 4 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Boat Maintenance">
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">How To</span>
+                        <h3 class="article-title">Complete Boat Winterizing Guide</h3>
+                        <p class="article-excerpt">Protect your investment with our step-by-step guide to winterizing your boat properly.</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> 8 min read</span>
+                            <span><i class="far fa-calendar"></i> Oct 8</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 5 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Deep Sea Fishing">
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">Fishing</span>
+                        <h3 class="article-title">Deep Sea Fishing Techniques</h3>
+                        <p class="article-excerpt">Master professional techniques for catching big game fish in deep waters.</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> 9 min read</span>
+                            <span><i class="far fa-calendar"></i> Oct 5</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 6 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1520454974749-611b7248ffdb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sailing">
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">Boats</span>
+                        <h3 class="article-title">Sailboat vs Motorboat Comparison</h3>
+                        <p class="article-excerpt">Which is right for you? Compare pros and cons of sailboats and motorboats.</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> 6 min read</span>
+                            <span><i class="far fa-calendar"></i> Oct 3</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 7 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Caribbean Destination">
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">Destinations</span>
+                        <h3 class="article-title">Top Caribbean Boating Destinations</h3>
+                        <p class="article-excerpt">Escape to paradise with our guide to the best Caribbean destinations for boaters.</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> 7 min read</span>
+                            <span><i class="far fa-calendar"></i> Oct 1</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 8 -->
+                <article class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Boat Safety">
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">Safety</span>
+                        <h3 class="article-title">Essential Safety Equipment Guide</h3>
+                        <p class="article-excerpt">Must-have safety equipment that every boater should have on board for safe journeys.</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-clock"></i> 5 min read</span>
+                            <span><i class="far fa-calendar"></i> Sep 28</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h3 class="sidebar-title">Popular This Week</h3>
+            <div class="popular-articles">
+                <div class="popular-item">
+                    <div class="popular-image">
+                        <img src="https://images.unsplash.com/photo-1586805608485-923d8db86f02?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Speed Boat">
+                    </div>
+                    <div class="popular-content">
+                        <h4>Speed Boats: Finding the Perfect Balance</h4>
+                        <div class="article-meta">
+                            <span><i class="far fa-eye"></i> 2.5k views</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="popular-item">
+                    <div class="popular-image">
+                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Center Console">
+                    </div>
+                    <div class="popular-content">
+                        <h4>Best Center Console Boats for Fishing</h4>
+                        <div class="article-meta">
+                            <span><i class="far fa-eye"></i> 1.8k views</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="popular-item">
+                    <div class="popular-image">
+                        <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Fishing Gear">
+                    </div>
+                    <div class="popular-content">
+                        <h4>Must-Have Fishing Accessories for 2024</h4>
+                        <div class="article-meta">
+                            <span><i class="far fa-eye"></i> 1.5k views</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="#" class="footer-logo">BoatersLife</a>
+                    <div class="footer-tagline">Boating Lifestyle Magazine</div>
+                    <p style="color: #cbd5e0; font-size: 14px;">Your trusted source for boat reviews, fishing tips, and gear guides since 2010.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Boats</a></li>
+                        <li><a href="#">Gear & Equipment</a></li>
+                        <li><a href="#">Electronics</a></li>
+                        <li><a href="#">Fishing</a></li>
+                        <li><a href="#">How To Guides</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Advertising</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-pinterest"></i> Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 BoatersLife.com. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartCount = document.querySelector('.cart-count');
+            
+            // Add to cart buttons
+            const addButtons = document.querySelectorAll('.article-card, .hero-button');
+            
+            addButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('hero-button')) {
+                        return; // Don't add hero button clicks to cart
+                    }
+                    
+                    e.preventDefault();
+                    let currentCount = parseInt(cartCount.textContent);
+                    cartCount.textContent = currentCount + 1;
+                    
+                    // Animation
+                    cartIcon.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        cartIcon.style.transform = 'scale(1)';
+                    }, 300);
+                    
+                    // Notification
+                    showNotification('Article added to cart!');
+                });
+            });
+            
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: #4299e1;
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 5px;
+                    z-index: 10000;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                    animation: slideIn 0.3s ease;
+                `;
+                notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+            
+            // Add CSS animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Active menu item
+            const currentUrl = window.location.href;
+            const navLinks = document.querySelectorAll('.main-nav a');
+            
+            navLinks.forEach(link => {
+                if (link.href === currentUrl) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

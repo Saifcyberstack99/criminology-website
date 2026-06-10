@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criminology Hub | Professional Criminology Website</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Inline CSS for navigation functionality */
+        :target {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section:not(:target) {
+            display: none;
+        }
+        
+        #home {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Active link styling */
+        .nav-link.active {
+            background-color: #3498db !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#home" class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>CriminologyHub</span>
+            </a>
+            
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#theories" class="nav-link">
+                    <i class="fas fa-brain"></i> Theories
+                </a>
+                <a href="#crime-types" class="nav-link">
+                    <i class="fas fa-balance-scale"></i> Crime Types
+                </a>
+                <a href="#forensics" class="nav-link">
+                    <i class="fas fa-search"></i> Forensics
+                </a>
+                <a href="#resources" class="nav-link">
+                    <i class="fas fa-book"></i> Resources
+                </a>
+                <a href="#about" class="nav-link">
+                    <i class="fas fa-info-circle"></i> About
+                </a>
+                <a href="#contact" class="nav-link">
+                    <i class="fas fa-envelope"></i> Contact
+                </a>
+            </div>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome to Criminology Hub</h1>
+                    <p class="hero-subtitle">Professional Resources for Crime Studies & Criminal Justice</p>
+                    <p class="hero-description">
+                        Explore comprehensive resources on criminology theories, crime types, 
+                        forensic techniques, and criminal justice systems.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#theories" class="btn btn-primary">Start Learning</a>
+                        <a href="#resources" class="btn btn-secondary">Download Resources</a>
+                    </div>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>150+</h3>
+                        <p>Topics Covered</p>
+                    </div>
+                    <div class="stat">
+                        <h3>50+</h3>
+                        <p>Case Studies</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Updated Content</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="quick-links">
+                <h2>Quick Access to Major Topics</h2>
+                <div class="links-grid">
+                    <a href="#theories" class="link-card">
+                        <div class="link-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>Criminology Theories</h3>
+                        <p>Classical, Biological, Psychological theories</p>
+                    </a>
+                    
+                    <a href="#crime-types" class="link-card">
+                        <div class="link-icon">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>Types of Crime</h3>
+                        <p>Violent, Property, Cyber, Organized crime</p>
+                    </a>
+                    
+                    <a href="#forensics" class="link-card">
+                        <div class="link-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Forensic Science</h3>
+                        <p>DNA analysis, Fingerprinting, Crime scene</p>
+                    </a>
+                    
+                    <a href="#resources" class="link-card">
+                        <div class="link-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3>Free Resources</h3>
+                        <p>PDFs, Research papers, Case studies</p>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Featured Content -->
+            <div class="featured-content">
+                <h2>Featured Topics</h2>
+                <div class="featured-grid">
+                    <div class="featured-card">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400" alt="Criminal Psychology">
+                        <div class="featured-content-text">
+                            <h3>Criminal Psychology</h3>
+                            <p>Understanding the mind of criminals and behavioral patterns</p>
+                            <a href="#theories" class="read-more">Learn More →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="featured-card">
+                        <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=400" alt="Forensic Science">
+                        <div class="featured-content-text">
+                            <h3>Forensic Investigation</h3>
+                            <p>Modern techniques in crime scene investigation</p>
+                            <a href="#forensics" class="read-more">Learn More →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="featured-card">
+                        <img src="https://images.unsplash.com/photo-1589652717521-10c0d092dea9?w=400" alt="Crime Prevention">
+                        <div class="featured-content-text">
+                            <h3>Crime Prevention</h3>
+                            <p>Strategies and methods to prevent criminal activities</p>
+                            <a href="#crime-types" class="read-more">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Theories Section -->
+        <section id="theories" class="section">
+            <div class="section-header">
+                <h1><i class="fas fa-brain"></i> Criminology Theories</h1>
+                <p>Understanding criminal behavior through various theoretical perspectives</p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w-400" alt="Classical Theory">
+                    </div>
+                    <div class="card-content">
+                        <h3>Classical Theory</h3>
+                        <p>Focuses on free will and rational choice in criminal behavior.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>Free will and rational choice</li>
+                                <li>Deterrence through punishment</li>
+                                <li>Swift and certain punishment</li>
+                                <li>Proportionality of punishment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w-400" alt="Biological Theory">
+                    </div>
+                    <div class="card-content">
+                        <h3>Biological Theory</h3>
+                        <p>Examines genetic and physiological factors influencing crime.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>Genetic predisposition</li>
+                                <li>Biological traits and crime</li>
+                                <li>Neurotransmitter imbalances</li>
+                                <li>Evolutionary perspectives</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w-400" alt="Psychological Theory">
+                    </div>
+                    <div class="card-content">
+                        <h3>Psychological Theory</h3>
+                        <p>Focuses on personality, intelligence, and mental processes.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>Personality disorders</li>
+                                <li>Intelligence and crime</li>
+                                <li>Learning theories</li>
+                                <li>Psychoanalytic theories</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Theory Comparison Table -->
+            <div class="theory-table">
+                <h2>Theory Comparison</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Theory</th>
+                            <th>Focus</th>
+                            <th>Key Thinkers</th>
+                            <th>Modern Application</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Classical</td>
+                            <td>Free will, Rational choice</td>
+                            <td>Beccaria, Bentham</td>
+                            <td>Sentencing guidelines</td>
+                        </tr>
+                        <tr>
+                            <td>Biological</td>
+                            <td>Genetic factors</td>
+                            <td>Lombroso, Sheldon</td>
+                            <td>Behavioral genetics</td>
+                        </tr>
+                        <tr>
+                            <td>Psychological</td>
+                            <td>Personality, Learning</td>
+                            <td>Freud, Eysenck</td>
+                            <td>Criminal profiling</td>
+                        </tr>
+                        <tr>
+                            <td>Sociological</td>
+                            <td>Social factors</td>
+                            <td>Durkheim, Merton</td>
+                            <td>Crime prevention</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Crime Types Section -->
+        <section id="crime-types" class="section">
+            <div class="section-header">
+                <h1><i class="fas fa-balance-scale"></i> Types of Crime</h1>
+                <p>Classification and analysis of different criminal offenses</p>
+            </div>
+            
+            <div class="crime-categories">
+                <div class="category-card violent">
+                    <div class="category-icon">
+                        <i class="fas fa-fist-raised"></i>
+                    </div>
+                    <h3>Violent Crimes</h3>
+                    <p>Crimes against persons involving force or threat</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Murder/Homicide</li>
+                            <li>Assault & Battery</li>
+                            <li>Robbery</li>
+                            <li>Rape/Sexual Assault</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="category-card property">
+                    <div class="category-icon">
+                        <i class="fas fa-laptop-house"></i>
+                    </div>
+                    <h3>Property Crimes</h3>
+                    <p>Crimes against property without use of force</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Burglary</li>
+                            <li>Theft/Larceny</li>
+                            <li>Arson</li>
+                            <li>Vandalism</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="category-card whitecollar">
+                    <div class="category-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>White-collar Crimes</h3>
+                    <p>Non-violent crimes for financial gain</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Fraud</li>
+                            <li>Embezzlement</li>
+                            <li>Insider Trading</li>
+                            <li>Money Laundering</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="category-card cyber">
+                    <div class="category-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Cyber Crimes</h3>
+                    <p>Crimes using computers and internet</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Hacking</li>
+                            <li>Identity Theft</li>
+                            <li>Online Fraud</li>
+                            <li>Cyberstalking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Crime Statistics -->
+            <div class="crime-stats">
+                <h2>Global Crime Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">6.1</div>
+                        <div class="stat-label">Violent crimes per 1000 people</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">19.3</div>
+                        <div class="stat-label">Property crimes per 1000 people</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">$800B+</div>
+                        <div class="stat-label">Annual white-collar crime cost</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">$6T+</div>
+                        <div class="stat-label">Annual cyber crime cost</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forensics Section -->
+        <section id="forensics" class="section">
+            <div class="section-header">
+                <h1><i class="fas fa-search"></i> Forensic Science</h1>
+                <p>Scientific methods in criminal investigation and evidence analysis</p>
+            </div>
+            
+            <div class="forensic-methods">
+                <div class="method-card">
+                    <div class="method-header">
+                        <i class="fas fa-dna"></i>
+                        <h3>DNA Analysis</h3>
+                    </div>
+                    <div class="method-content">
+                        <p>Genetic fingerprinting for identification purposes</p>
+                        <div class="method-details">
+                            <p><strong>Accuracy:</strong> 99.9%</p>
+                            <p><strong>Time Required:</strong> 24-72 hours</p>
+                            <p><strong>Applications:</strong> Murder, Rape, Paternity cases</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-header">
+                        <i class="fas fa-fingerprint"></i>
+                        <h3>Fingerprint Analysis</h3>
+                    </div>
+                    <div class="method-content">
+                        <p>Identification through unique ridge patterns</p>
+                        <div class="method-details">
+                            <p><strong>Accuracy:</strong> 95%</p>
+                            <p><strong>Time Required:</strong> 2-48 hours</p>
+                            <p><strong>Applications:</strong> Theft, Burglary, Authentication</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <div class="method-header">
+                        <i class="fas fa-laptop-code"></i>
+                        <h3>Digital Forensics</h3>
+                    </div>
+                    <div class="method-content">
+                        <p>Recovery and investigation of digital evidence</p>
+                        <div class="method-details">
+                            <p><strong>Accuracy:</strong> 85%</p>
+                            <p><strong>Time Required:</strong> Days to weeks</p>
+                            <p><strong>Applications:</strong> Cyber crime, Fraud, Terrorism</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Forensic Process -->
+            <div class="forensic-process">
+                <h2>Crime Scene Investigation Process</h2>
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Secure the Scene</h4>
+                            <p>Isolate and protect the crime scene area</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Document Evidence</h4>
+                            <p>Photograph, sketch, and note all evidence</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Collect Evidence</h4>
+                            <p>Gather physical and biological evidence</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Laboratory Analysis</h4>
+                            <p>Scientific examination of collected evidence</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Report Findings</h4>
+                            <p>Prepare findings for legal proceedings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="section">
+            <div class="section-header">
+                <h1><i class="fas fa-book"></i> Resources</h1>
+                <p>Free educational materials and research resources</p>
+            </div>
+            
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-file-pdf"></i>
+                        <h3>Criminology Basics Guide</h3>
+                    </div>
+                    <div class="resource-body">
+                        <p>Complete beginner's guide to criminology concepts</p>
+                        <div class="resource-info">
+                            <span><i class="fas fa-file-alt"></i> PDF Format</span>
+                            <span><i class="fas fa-download"></i> 2.4 MB</span>
+                            <span><i class="fas fa-clock"></i> 45 Pages</span>
+                        </div>
+                    </div>
+                    <a href="#" class="resource-download">
+                        <i class="fas fa-download"></i> Download Now
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Crime Statistics 2024</h3>
+                    </div>
+                    <div class="resource-body">
+                        <p>Latest global crime statistics and analysis</p>
+                        <div class="resource-info">
+                            <span><i class="fas fa-file-excel"></i> Excel Format</span>
+                            <span><i class="fas fa-download"></i> 3.1 MB</span>
+                            <span><i class="fas fa-clock"></i> 15 Sheets</span>
+                        </div>
+                    </div>
+                    <a href="#" class="resource-download">
+                        <i class="fas fa-download"></i> Download Now
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Forensic Science Course</h3>
+                    </div>
+                    <div class="resource-body">
+                        <p>Complete forensic science course material</p>
+                        <div class="resource-info">
+                            <span><i class="fas fa-file-powerpoint"></i> PPT Format</span>
+                            <span><i class="fas fa-download"></i> 18.5 MB</span>
+                            <span><i class="fas fa-clock"></i> 120 Slides</span>
+                        </div>
+                    </div>
+                    <a href="#" class="resource-download">
+                        <i class="fas fa-download"></i> Download Now
+                    </a>
+                </div>
+                
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Case Studies Collection</h3>
+                    </div>
+                    <div class="resource-body">
+                        <p>50 real criminal case studies with analysis</p>
+                        <div class="resource-info">
+                            <span><i class="fas fa-file-word"></i> DOC Format</span>
+                            <span><i class="fas fa-download"></i> 8.7 MB</span>
+                            <span><i class="fas fa-clock"></i> 210 Pages</span>
+                        </div>
+                    </div>
+                    <a href="#" class="resource-download">
+                        <i class="fas fa-download"></i> Download Now
+                    </a>
+                </div>
+            </div>
+            
+            <!-- External Resources -->
+            <div class="external-resources">
+                <h2>Additional Online Resources</h2>
+                <div class="external-links">
+                    <a href="https://www.ncjrs.gov" target="_blank" class="external-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <div>
+                            <h4>National Criminal Justice Reference Service</h4>
+                            <p>Comprehensive criminal justice database</p>
+                        </div>
+                    </a>
+                    
+                    <a href="https://www.unodc.org" target="_blank" class="external-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <div>
+                            <h4>UN Office on Drugs and Crime</h4>
+                            <p>Global crime statistics and reports</p>
+                        </div>
+                    </a>
+                    
+                    <a href="https://www.fbi.gov/stats-services" target="_blank" class="external-link">
+                        <i class="fas fa-external-link-alt"></i>
+                        <div>
+                            <h4>FBI Crime Statistics</h4>
+                            <p>Official US crime data and reports</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="section-header">
+                <h1><i class="fas fa-info-circle"></i> About Criminology Hub</h1>
+                <p>Your premier destination for criminology education</p>
+            </div>
+            
+            <div class="about-container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Our Mission</h2>
+                        <p>Criminology Hub is dedicated to providing comprehensive, accurate, and accessible 
+                        resources for students, researchers, and professionals in criminology and criminal justice.</p>
+                        
+                        <h2>What We Offer</h2>
+                        <div class="offerings">
+                            <div class="offering">
+                                <i class="fas fa-graduation-cap"></i>
+                                <div>
+                                    <h4>Educational Content</h4>
+                                    <p>Detailed explanations of criminology concepts and theories</p>
+                                </div>
+                            </div>
+                            
+                            <div class="offering">
+                                <i class="fas fa-chart-line"></i>
+                                <div>
+                                    <h4>Research Data</h4>
+                                    <p>Latest statistics, research findings, and case studies</p>
+                                </div>
+                            </div>
+                            
+                            <div class="offering">
+                                <i class="fas fa-hands-helping"></i>
+                                <div>
+                                    <h4>Career Guidance</h4>
+                                    <p>Information on criminology careers and educational paths</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600" alt="About Criminology">
+                    </div>
+                </div>
+                
+                <!-- Team Section -->
+                <div class="team-section">
+                    <h2>Meet Our Experts</h2>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-image">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h4>Dr. Sarah Johnson</h4>
+                            <p>Forensic Psychologist</p>
+                            <p class="member-qualification">PhD in Criminal Psychology</p>
+                        </div>
+                        
+                        <div class="team-member">
+                            <div class="member-image">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h4>Prof. Michael Chen</h4>
+                            <p>Criminologist</p>
+                            <p class="member-qualification">MA in Criminology</p>
+                        </div>
+                        
+                        <div class="team-member">
+                            <div class="member-image">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h4>Det. James Wilson</h4>
+                            <p>Former Police Detective</p>
+                            <p class="member-qualification">25 Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="section-header">
+                <h1><i class="fas fa-envelope"></i> Contact Us</h1>
+                <p>Get in touch with our team</p>
+            </div>
+            
+            <div class="contact-container">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Our Location</h4>
+                            <p>123 Justice Avenue<br>Criminology City, CC 10101</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Phone Number</h4>
+                            <p>+1 (555) 123-4567<br>Mon-Fri, 9AM-6PM EST</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Email Address</h4>
+                            <p>info@criminologyhub.com<br>support@criminologyhub.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Working Hours</h4>
+                            <p>Monday - Friday: 9:00 - 18:00<br>Saturday: 10:00 - 16:00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <select name="subject" required>
+                                <option value="" disabled selected>Select Subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="resources">Resource Request</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h3>Frequently Asked Questions</h3>
+                <div class="faq-container">
+                    <details class="faq-item">
+                        <summary>Is the content on this website free?</summary>
+                        <p>Yes, all educational content and resources on Criminology Hub are completely free to access and download.</p>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary>Can I use this content for my research?</summary>
+                        <p>Absolutely! All resources are available for academic and research purposes with proper citation.</p>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary>How often is the content updated?</summary>
+                        <p>We update our content regularly with the latest research, statistics, and case studies.</p>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary>Can I contribute to this website?</summary>
+                        <p>Yes, we welcome contributions from criminology professionals and researchers.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Criminology Hub</h3>
+                <p>Providing quality criminology education and resources since 2024.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#theories">Theories</a></li>
+                    <li><a href="#crime-types">Crime Types</a></li>
+                    <li><a href="#forensics">Forensics</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#resources">Downloads</a></li>
+                    <li><a href="#">Research Papers</a></li>
+                    <li><a href="#">Case Studies</a></li>
+                    <li><a href="#">Career Guide</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                    <li><a href="#">Copyright</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Criminology Hub. All rights reserved. | Designed for Educational Purposes</p>
+            <p><a href="#home" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to Top</a></p>
+        </div>
+    </footer>
+</body>
+</html>
+
+
