@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criminology Hub | Professional Criminology Website</title>
+    <title>CrimeLens | Modern Criminology Hub</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
@@ -39,13 +39,16 @@
     <nav class="navbar">
         <div class="container">
             <a href="#home" class="logo">
-                <i class="fas fa-shield-alt"></i>
-                <span>CriminologyHub</span>
+                <i class="fas fa-gavel"></i>
+                <span>CrimeLens</span>
             </a>
             
-            <div class="nav-menu">
-                <a href="#home" class="nav-link active">
+            <div class="nav-menu" id="primary-navigation">
+                <a href="#home" class="nav-link">
                     <i class="fas fa-home"></i> Home
+                </a>
+                <a href="#register" class="nav-link">
+                    <i class="fas fa-user-plus"></i> Register
                 </a>
                 <a href="#theories" class="nav-link">
                     <i class="fas fa-brain"></i> Theories
@@ -67,11 +70,11 @@
                 </a>
             </div>
             
-            <div class="hamburger">
+            <button class="hamburger" type="button" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -80,31 +83,53 @@
         <!-- Home Section -->
         <section id="home" class="section">
             <div class="hero">
-                <div class="hero-content">
-                    <h1 class="hero-title">Welcome to Criminology Hub</h1>
-                    <p class="hero-subtitle">Professional Resources for Crime Studies & Criminal Justice</p>
-                    <p class="hero-description">
-                        Explore comprehensive resources on criminology theories, crime types, 
-                        forensic techniques, and criminal justice systems.
-                    </p>
-                    <div class="hero-buttons">
-                        <a href="#theories" class="btn btn-primary">Start Learning</a>
-                        <a href="#resources" class="btn btn-secondary">Download Resources</a>
+                <div class="hero-carousel">
+                    <div class="carousel-track">
+                        <div class="carousel-slide slide-1">
+                            <div class="carousel-caption">
+                                <h2>Forensic Investigation</h2>
+                                <p>Sharp visuals of evidence, analysis, and modern crime-solving.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide slide-2">
+                            <div class="carousel-caption">
+                                <h2>Justice & Evidence</h2>
+                                <p>Powerful imagery reflecting law, truth, and criminal justice.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide slide-3">
+                            <div class="carousel-caption">
+                                <h2>Crime Prevention</h2>
+                                <p>Clear, professional visuals for criminology and prevention studies.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-controls" aria-label="Hero image controls">
+                            <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous image">
+                                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                            </button>
+                            <div class="carousel-indicators" aria-label="Choose a hero image">
+                                <button class="carousel-indicator active" type="button" aria-label="Show image 1" aria-pressed="true"></button>
+                                <button class="carousel-indicator" type="button" aria-label="Show image 2" aria-pressed="false"></button>
+                                <button class="carousel-indicator" type="button" aria-label="Show image 3" aria-pressed="false"></button>
+                            </div>
+                            <button class="carousel-arrow carousel-next" type="button" aria-label="Next image">
+                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
-                
-                <div class="hero-stats">
-                    <div class="stat">
-                        <h3>150+</h3>
-                        <p>Topics Covered</p>
-                    </div>
-                    <div class="stat">
-                        <h3>50+</h3>
-                        <p>Case Studies</p>
-                    </div>
-                    <div class="stat">
-                        <h3>24/7</h3>
-                        <p>Updated Content</p>
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Welcome to Criminology Hub</h1>
+                        <p class="hero-subtitle">Professional Resources for Crime Studies & Criminal Justice</p>
+                        <p class="hero-description">
+                            Explore comprehensive resources on criminology theories, crime types,
+                            forensic techniques, and criminal justice systems.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#theories" class="btn btn-primary">Start Learning</a>
+                            <a href="#register" class="btn btn-secondary">Create Account</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -181,6 +206,49 @@
             </div>
         </section>
 
+        <section id="register" class="section">
+            <div class="register-shell">
+                <div class="register-intro">
+                    <span class="register-pill"><i class="fas fa-user-shield"></i> Join the community</span>
+                    <h2>Register now to access curated criminology learning resources.</h2>
+                    <p>Create your account with a secure profile and stay updated with the latest crime studies, legal insights, and forensic updates.</p>
+                    <ul class="register-benefits">
+                        <li><i class="fas fa-check-circle"></i> Instant access to premium study guides</li>
+                        <li><i class="fas fa-check-circle"></i> Personalized learning updates</li>
+                        <li><i class="fas fa-check-circle"></i> Secure account protection</li>
+                    </ul>
+                </div>
+
+                <div class="register-card">
+                    <h3>Create Account</h3>
+                    <form id="registerForm" novalidate>
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" required>
+                            <p class="error-text" id="nameError"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input id="email" name="email" type="email" placeholder="Enter your email" required>
+                            <p class="error-text" id="emailError"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input id="password" name="password" type="password" placeholder="Create a strong password" required>
+                            <p class="error-text" id="passwordError"></p>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-user-plus"></i> Register Now
+                        </button>
+                        <p class="form-success" id="formSuccess"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <!-- Theories Section -->
         <section id="theories" class="section">
             <div class="section-header">
@@ -204,6 +272,7 @@
                                 <li>Swift and certain punishment</li>
                                 <li>Proportionality of punishment</li>
                             </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> Choice, certainty, swiftness, and proportion.</p>
                         </div>
                     </div>
                 </div>
@@ -223,6 +292,7 @@
                                 <li>Neurotransmitter imbalances</li>
                                 <li>Evolutionary perspectives</li>
                             </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> Body and brain may influence risk; biology is not destiny.</p>
                         </div>
                     </div>
                 </div>
@@ -242,6 +312,119 @@
                                 <li>Learning theories</li>
                                 <li>Psychoanalytic theories</li>
                             </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> Think personality, thoughts, learning, and development.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Strain Theory</h3>
+                        <p>Explores how pressure, blocked opportunities, or a gap between goals and legitimate means can contribute to offending.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>Socially valued goals can create pressure</li>
+                                <li>Access to legitimate means is unequal</li>
+                                <li>People adapt to strain in different ways</li>
+                            </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> Goal + blocked path = strain; it raises risk, not certainty.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Social Disorganization Theory</h3>
+                        <p>Studies how neighborhood conditions and weakened local networks can affect informal social control and crime.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>Look at place and community conditions</li>
+                                <li>Community ties can support informal control</li>
+                                <li>Structural disadvantage is not a personal trait</li>
+                            </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> Place, ties, and shared supervision.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Differential Association Theory</h3>
+                        <p>Proposes that criminal behavior can be learned through communication and close relationships.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>Behavior is learned, not inherited</li>
+                                <li>Learning occurs through interaction</li>
+                                <li>Groups can teach techniques and attitudes</li>
+                            </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> With whom, how often, how long, and how important?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Social Learning Theory</h3>
+                        <p>Explains how modeling, rewards, and consequences can reinforce or discourage behavior.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>People observe and imitate others</li>
+                                <li>Rewards can reinforce learned behavior</li>
+                                <li>Beliefs and peer models matter</li>
+                            </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> Observe, imitate, and reinforce.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Social Control Theory</h3>
+                        <p>Asks why people conform, focusing on bonds that connect individuals to society.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>Attachment to people</li>
+                                <li>Commitment to conventional goals</li>
+                                <li>Involvement and belief in shared rules</li>
+                            </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> A-C-I-B: Attachment, Commitment, Involvement, Belief.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Labeling Theory</h3>
+                        <p>Examines how social reactions and labels can shape identity, opportunities, and later behavior.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>Distinguishes an act from a social reaction</li>
+                                <li>Labels can affect identity and opportunity</li>
+                                <li>Stigma may deepen exclusion</li>
+                            </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> Act, reaction, label, and possible consequences.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-content">
+                        <h3>Routine Activity Theory</h3>
+                        <p>Explains how everyday patterns can create opportunities for crime in a particular place and time.</p>
+                        <div class="theory-details">
+                            <h4>Key Principles:</h4>
+                            <ul>
+                                <li>A motivated offender</li>
+                                <li>A suitable target</li>
+                                <li>No capable guardian present</li>
+                            </ul>
+                            <p class="memory-tip"><strong>Recall:</strong> O-T-G: Offender, Target, Guardian.</p>
                         </div>
                     </div>
                 </div>
@@ -284,6 +467,42 @@
                             <td>Durkheim, Merton</td>
                             <td>Crime prevention</td>
                         </tr>
+                        <tr>
+                            <td>Social Disorganization</td>
+                            <td>Neighborhood conditions and community ties</td>
+                            <td>Shaw, McKay</td>
+                            <td>Place-based prevention</td>
+                        </tr>
+                        <tr>
+                            <td>Differential Association</td>
+                            <td>Learning through social interaction</td>
+                            <td>Sutherland</td>
+                            <td>Peer and group influences</td>
+                        </tr>
+                        <tr>
+                            <td>Social Learning</td>
+                            <td>Modeling and reinforcement</td>
+                            <td>Akers, Bandura</td>
+                            <td>Behavioral interventions</td>
+                        </tr>
+                        <tr>
+                            <td>Social Control</td>
+                            <td>Bonds to conventional society</td>
+                            <td>Hirschi</td>
+                            <td>Supporting social bonds</td>
+                        </tr>
+                        <tr>
+                            <td>Labeling</td>
+                            <td>Social reaction and identity</td>
+                            <td>Becker, Lemert</td>
+                            <td>Reducing stigma and exclusion</td>
+                        </tr>
+                        <tr>
+                            <td>Routine Activity</td>
+                            <td>Opportunity and guardianship</td>
+                            <td>Cohen, Felson</td>
+                            <td>Situational prevention</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -296,6 +515,7 @@
                 <p>Classification and analysis of different criminal offenses</p>
             </div>
             
+            <p class="crime-scope-note">These are major educational categories, not an exhaustive list. Definitions and legal classifications vary by jurisdiction.</p>
             <div class="crime-categories">
                 <div class="category-card violent">
                     <div class="category-icon">
@@ -361,6 +581,159 @@
                             <li>Identity Theft</li>
                             <li>Online Fraud</li>
                             <li>Cyberstalking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Sexual Offences</h3>
+                    <p>Offences involving sexual conduct without legally valid consent or otherwise prohibited by law.</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Sexual assault</li>
+                            <li>Sexual exploitation</li>
+                            <li>Harassment offences</li>
+                            <li>Image-based abuse</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3>Drug-Related Offences</h3>
+                    <p>Offences relating to controlled substances; laws differ widely across jurisdictions.</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Unlawful supply or trafficking</li>
+                            <li>Production or cultivation</li>
+                            <li>Possession where prohibited</li>
+                            <li>Drug-related fraud</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Public-Order Offences</h3>
+                    <p>Conduct prohibited because of its impact on public peace, safety, or shared spaces.</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Disorderly conduct</li>
+                            <li>Unlawful assembly</li>
+                            <li>Public nuisance</li>
+                            <li>Prohibited public intoxication</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-mask"></i>
+                    </div>
+                    <h3>Organized Crime</h3>
+                    <p>Serious offences coordinated by groups for sustained profit, influence, or control.</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Human trafficking</li>
+                            <li>Illicit goods networks</li>
+                            <li>Extortion schemes</li>
+                            <li>Coordinated fraud</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>Hate and Bias Crimes</h3>
+                    <p>Crimes motivated in whole or part by bias against a protected or targeted group.</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Bias-motivated assault</li>
+                            <li>Property damage targeting a group</li>
+                            <li>Threats where criminalized</li>
+                            <li>Bias-motivated harassment offences</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Environmental Crimes</h3>
+                    <p>Illegal acts that damage ecosystems, wildlife, or protected natural resources.</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Illegal dumping or pollution</li>
+                            <li>Wildlife trafficking</li>
+                            <li>Illegal logging or fishing</li>
+                            <li>Environmental permit violations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Traffic and Vehicle Offences</h3>
+                    <p>Offences involving the unsafe or unlawful use of roads and vehicles.</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Dangerous or impaired driving</li>
+                            <li>Hit-and-run offences</li>
+                            <li>Vehicle theft</li>
+                            <li>Fraudulent vehicle registration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3>Offences Against Justice</h3>
+                    <p>Acts that obstruct investigations, court processes, or the administration of justice.</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Perjury</li>
+                            <li>Evidence tampering</li>
+                            <li>Witness intimidation</li>
+                            <li>Obstruction of justice</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Crimes Against Children</h3>
+                    <p>Offences that exploit, abuse, or endanger children; defined by local law and protections.</p>
+                    <div class="examples">
+                        <h4>Examples:</h4>
+                        <ul>
+                            <li>Child abuse or neglect offences</li>
+                            <li>Child exploitation</li>
+                            <li>Online grooming offences</li>
+                            <li>Child trafficking</li>
                         </ul>
                     </div>
                 </div>
@@ -491,7 +864,7 @@
         <section id="resources" class="section">
             <div class="section-header">
                 <h1><i class="fas fa-book"></i> Resources</h1>
-                <p>Free educational materials and research resources</p>
+                <p>Free study guides, memory aids, and revision materials to download</p>
             </div>
             
             <div class="resources-grid">
@@ -501,14 +874,14 @@
                         <h3>Criminology Basics Guide</h3>
                     </div>
                     <div class="resource-body">
-                        <p>Complete beginner's guide to criminology concepts</p>
+                        <p>Core concepts, crime categories, and quick revision notes</p>
                         <div class="resource-info">
-                            <span><i class="fas fa-file-alt"></i> PDF Format</span>
-                            <span><i class="fas fa-download"></i> 2.4 MB</span>
-                            <span><i class="fas fa-clock"></i> 45 Pages</span>
+                            <span><i class="fas fa-file-pdf"></i> PDF Format</span>
+                            <span><i class="fas fa-lightbulb"></i> Key terms</span>
+                            <span><i class="fas fa-clock"></i> Quick revision</span>
                         </div>
                     </div>
-                    <a href="#" class="resource-download">
+                    <a href="downloads/criminology-basics-guide.pdf" class="resource-download" download>
                         <i class="fas fa-download"></i> Download Now
                     </a>
                 </div>
@@ -516,17 +889,17 @@
                 <div class="resource-card">
                     <div class="resource-header">
                         <i class="fas fa-chart-bar"></i>
-                        <h3>Crime Statistics 2024</h3>
+                        <h3>Crime Data Literacy Guide</h3>
                     </div>
                     <div class="resource-body">
-                        <p>Latest global crime statistics and analysis</p>
+                        <p>Learn to read crime data carefully without confusing counts, rates, and reporting changes</p>
                         <div class="resource-info">
-                            <span><i class="fas fa-file-excel"></i> Excel Format</span>
-                            <span><i class="fas fa-download"></i> 3.1 MB</span>
-                            <span><i class="fas fa-clock"></i> 15 Sheets</span>
+                            <span><i class="fas fa-file-pdf"></i> PDF Format</span>
+                            <span><i class="fas fa-chart-bar"></i> Data concepts</span>
+                            <span><i class="fas fa-check-circle"></i> Source checklist</span>
                         </div>
                     </div>
-                    <a href="#" class="resource-download">
+                    <a href="downloads/crime-data-literacy-guide.pdf" class="resource-download" download>
                         <i class="fas fa-download"></i> Download Now
                     </a>
                 </div>
@@ -534,17 +907,17 @@
                 <div class="resource-card">
                     <div class="resource-header">
                         <i class="fas fa-graduation-cap"></i>
-                        <h3>Forensic Science Course</h3>
+                        <h3>Forensic Science Study Guide</h3>
                     </div>
                     <div class="resource-body">
-                        <p>Complete forensic science course material</p>
+                        <p>Evidence handling, forensic disciplines, and investigation revision checklist</p>
                         <div class="resource-info">
-                            <span><i class="fas fa-file-powerpoint"></i> PPT Format</span>
-                            <span><i class="fas fa-download"></i> 18.5 MB</span>
-                            <span><i class="fas fa-clock"></i> 120 Slides</span>
+                            <span><i class="fas fa-file-pdf"></i> PDF Format</span>
+                            <span><i class="fas fa-fingerprint"></i> Study notes</span>
+                            <span><i class="fas fa-list-check"></i> Checklist</span>
                         </div>
                     </div>
-                    <a href="#" class="resource-download">
+                    <a href="downloads/forensic-science-study-guide.pdf" class="resource-download" download>
                         <i class="fas fa-download"></i> Download Now
                     </a>
                 </div>
@@ -552,17 +925,35 @@
                 <div class="resource-card">
                     <div class="resource-header">
                         <i class="fas fa-balance-scale"></i>
-                        <h3>Case Studies Collection</h3>
+                        <h3>Case Studies for Revision</h3>
                     </div>
                     <div class="resource-body">
-                        <p>50 real criminal case studies with analysis</p>
+                        <p>Illustrative fictional scenarios with theory-led analysis and review questions</p>
                         <div class="resource-info">
-                            <span><i class="fas fa-file-word"></i> DOC Format</span>
-                            <span><i class="fas fa-download"></i> 8.7 MB</span>
-                            <span><i class="fas fa-clock"></i> 210 Pages</span>
+                            <span><i class="fas fa-file-pdf"></i> PDF Format</span>
+                            <span><i class="fas fa-brain"></i> Practice</span>
+                            <span><i class="fas fa-comment-dots"></i> Review questions</span>
                         </div>
                     </div>
-                    <a href="#" class="resource-download">
+                    <a href="downloads/case-studies-for-revision.pdf" class="resource-download" download>
+                        <i class="fas fa-download"></i> Download Now
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Theories Memory and Revision Guide</h3>
+                    </div>
+                    <div class="resource-body">
+                        <p>Mnemonics, flashcards, and self-test prompts for the major criminology theories</p>
+                        <div class="resource-info">
+                            <span><i class="fas fa-file-pdf"></i> PDF Format</span>
+                            <span><i class="fas fa-lightbulb"></i> Memory cues</span>
+                            <span><i class="fas fa-question-circle"></i> Self-test</span>
+                        </div>
+                    </div>
+                    <a href="downloads/theories-memory-revision-guide.pdf" class="resource-download" download>
                         <i class="fas fa-download"></i> Download Now
                     </a>
                 </div>
@@ -843,6 +1234,8 @@
             <p><a href="#home" class="back-to-top"><i class="fas fa-arrow-up"></i> Back to Top</a></p>
         </div>
     </footer>
+
+    <script src="../script.js"></script>
 </body>
 </html>
 
